@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural "+" pattern + subtle emerald-teal & warm-amber ambient backdrop */
+.bg-pattern-plus {
+  background-color: #f8faf9;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.09), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.11), transparent 34%),
+    radial-gradient(circle at 80% 85%, rgba(5, 150, 105, 0.07), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M19 14v12M13 20h12' stroke='%2364748b' stroke-opacity='0.18' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.dark .bg-pattern-plus {
+  background-color: #060d0c;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.12), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.08), transparent 34%),
+    radial-gradient(circle at 80% 85%, rgba(16, 185, 129, 0.1), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M19 14v12M13 20h12' stroke='%23475569' stroke-opacity='0.22' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* Subtle hexagonal lattice backdrop for executive login experience */
+.bg-pattern-hex {
+  background-color: #f4faf8;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(15, 118, 110, 0.11), transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.14), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%230d9488' stroke-opacity='0.10' stroke-width='1'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%230d9488' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.dark .bg-pattern-hex {
+  background-color: #050f0d;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.16), transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.1), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%2314b8a6' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* Smooth enterprise surface elevation & interactive emerald-teal glow */
+.saas-card {
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.11), 0 1px 3px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.saas-card:hover {
+  box-shadow: 0 18px 36px -14px rgba(15, 118, 110, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+}
+
+.dark .saas-card {
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+.dark .saas-card:hover {
+  box-shadow: 0 18px 40px -12px rgba(20, 184, 166, 0.22);
+}
+
+/* Eliminate default mobile tap grey box so global Emerald-Teal highlight shines cleanly */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"],
+[role="tab"],
+[role="menuitem"],
+input,
+select,
+textarea,
+label,
+summary,
+[data-highlightable="true"] {
+  touch-action: manipulation;
+}
+
+/* Crisp highlight effect when user clicks or touches any element across the app */
+[data-clicked-highlight="true"] {
+  box-shadow:
+    0 0 0 3px rgba(13, 148, 136, 0.36),
+    0 0 22px rgba(245, 158, 11, 0.45) !important;
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+  transition: box-shadow 0.16s ease, outline-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+input[data-clicked-highlight="true"],
+select[data-clicked-highlight="true"],
+textarea[data-clicked-highlight="true"] {
+  outline-offset: 1px;
+}
+
+tr[data-clicked-highlight="true"],
+td[data-clicked-highlight="true"],
+th[data-clicked-highlight="true"] {
+  background-color: rgba(13, 148, 136, 0.1) !important;
+  box-shadow: inset 0 0 0 2px #0d9488 !important;
+  outline: none;
+}
+
+.dark [data-clicked-highlight="true"] {
+  box-shadow:
+    0 0 0 3px rgba(45, 212, 191, 0.42),
+    0 0 24px rgba(250, 204, 21, 0.36) !important;
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.dark tr[data-clicked-highlight="true"],
+.dark td[data-clicked-highlight="true"],
+.dark th[data-clicked-highlight="true"] {
+  background-color: rgba(45, 212, 191, 0.14) !important;
+  box-shadow: inset 0 0 0 2px #fbbf24 !important;
+  outline: none;
+}
+
+@keyframes clickHighlightPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.click-highlight-ring {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2.5px solid #0d9488;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.38) 0%, rgba(13, 148, 136, 0.2) 55%, transparent 75%);
+  animation: clickHighlightPulse 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dark .click-highlight-ring {
+  border-color: #fbbf24;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.35) 0%, rgba(45, 212, 191, 0.24) 55%, transparent 75%);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #hrms-print-area,
+  #hrms-print-area * {
+    visibility: visible;
+    color: #0f172a !important;
+    overflow: visible !important;
+  }
+
+  #hrms-print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    box-shadow: none !important;
+  }
+
+  [data-clicked-highlight="true"] {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
