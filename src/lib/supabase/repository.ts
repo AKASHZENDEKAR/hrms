@@ -112,11 +112,19 @@ export async function checkSupabaseHealth(): Promise<DatabaseHealthStatus> {
   }
   try {
     const db = assertDb();
-    const { count, error } = await db
+    const { count, error, status, statusText } = await db
       .from("employees")
-      .select("id", { count: "exact", head: true });
+      .select("id", { count: "exact" })
+      .limit(1);
     if (error) {
-      return { configured: true, connected: false, error: error.message };
+      const detail = [error.code, error.message, error.hint, error.details]
+        .filter((part): part is string => typeof part === "string" && part.trim().length > 0)
+        .join(" — ");
+      return {
+        configured: true,
+        connected: false,
+        error: detail || `HTTP ${status} ${statusText}`.trim() || "Unknown Supabase query error.",
+      };
     }
     return { configured: true, connected: true, employeeCount: count ?? 0 };
   } catch (err) {
@@ -262,7 +270,8 @@ export async function insertAuditLogDb(entry: AuditLogEntry): Promise<void> {
 async function ensureBaselineDepartmentsDb(db: SupabaseClient): Promise<void> {
   const { count } = await db
     .from("departments")
-    .select("id", { count: "exact", head: true });
+    .select("id", { count: "exact" })
+    .limit(1);
   if ((count ?? 0) === 0) {
     await db
       .from("departments")
